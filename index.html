@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAUDAGAR - Restoran Premium Modern</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(255, 68, 68, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff4444 0%, #cc0000 50%, #ff6666 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ff6666" width="1200" height="600"/><circle fill="%23ffffff" opacity="0.1" cx="200" cy="200" r="150"/><circle fill="%23ffffff" opacity="0.05" cx="1000" cy="400" r="200"/></svg>');
+            background-blend-mode: overlay;
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            margin-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-content .discount-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #cc0000;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Categories */
+        .categories {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #cc0000;
+            margin-bottom: 3rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 2rem;
+            justify-items: center;
+        }
+
+        .category-item {
+            background: white;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .category-item:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(255, 68, 68, 0.3);
+            border-color: #ff4444;
+        }
+
+        .category-item i {
+            font-size: 2.5rem;
+            color: #ff4444;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-item span {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .menu-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(255, 68, 68, 0.2);
+        }
+
+        .menu-image {
+            height: 250px;
+            background: linear-gradient(45deg, #ff6666, #ff4444);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .menu-card:hover .menu-image::before {
+            left: 100%;
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff4444;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            background: #f8f9fa;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: #ff4444;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .quantity {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #ff4444, #cc0000);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 68, 68, 0.4);
+        }
+
+        /* Mobile Bottom Navigation */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 68, 68, 0.2);
+            padding: 1rem 0;
+            display: none;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #666;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item i {
+            font-size: 1.4rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .nav-item.active,
+        .nav-item:hover {
+            color: #ff4444;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .mobile-nav {
+                display: flex;
+            }
+
+            .hero {
+                margin-top: 70px;
+                height: 70vh;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ff4444;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">SAUDAGAR</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Penawaran Spesial!</h1>
+            <img src="burger.jpeg" style="mix-blend-mode:multiply;" width="300">
+            <div class="discount-badge">
+                <i class="fas fa-percentage"></i> DISKON 30%
+            </div>
+            <p style="font-size: 1.3rem; margin-top: 1rem;">Burger Premium Terbaik di Kota</p>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+        <h2 class="section-title">Pilih Kategori</h2>
+        <div class="categories-grid">
+            <div class="category-item">
+                <i class="fas fa-hamburger"></i>
+                <span>Burger</span>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-drumstick-bite"></i>
+                <span>Chicken</span>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-coffee"></i>
+                <span>Coffee</span>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-ice-cream"></i>
+                <span>Dessert</span>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-milkshake"></i>
+                <span>Milk Shake</span>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-rice"></i>
+                <span>Nasi</span>
+            </div>
+            <div class="category-item">
+                <i class="fas fa-pizza-slice"></i>
+                <span>Pizza</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Unggulan -->
+    <section class="menu-section">
+        <div style="max-width: 1200px; margin: 0 auto 3rem;">
+            <h2 class="section-title">Menu Unggulan</h2>
+        </div>
+        <div class="menu-grid">
+            <div class="menu-card">
+                <div class="menu-image"></div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Beef Angus Burger</h3>
+                    <div class="menu-price">Rp 89.000</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity(this, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="quantity">1</span>
+                        <button class="quantity-btn" onclick="changeQuantity(this, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart(this)">
+                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image" style="background: linear-gradient(45deg, #ff6b6b, #ee5a52);"></div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Crispy Chicken</h3>
+                    <div class="menu-price">Rp 69.000</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity(this, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="quantity">1</span>
+                        <button class="quantity-btn" onclick="changeQuantity(this, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart(this)">
+                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image" style="background: linear-gradient(45deg, #667eea, #764ba2);"></div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Espresso Premium</h3>
+                    <div class="menu-price">Rp 35.000</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity(this, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="quantity">1</span>
+                        <button class="quantity-btn" onclick="changeQuantity(this, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart(this)">
+                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image" style="background: linear-gradient(45deg, #f093fb, #f5576c);"></div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Chocolate Lava Cake</h3>
+                    <div class="menu-price">Rp 45.000</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity(this, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="quantity">1</span>
+                        <button class="quantity-btn" onclick="changeQuantity(this, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart(this)">
+                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-image" style="background: linear-gradient(45deg, #4facfe, #00f2fe);"></div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Nasi Goreng Spesial</h3>
+                    <div class="menu-price">Rp 55.000</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity(this, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="quantity">1</span>
+                        <button class="quantity-btn" onclick="changeQuantity(this, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <button class="buy-btn" onclick="addToCart(this)">
+                        <i class="fas fa-shopping-cart"></i> Beli Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-filter"></i>
+            <span>Filter</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-user"></i>
+            <span>Akun</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Cart</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-comments"></i>
+            <span>Chat</span>
+        </a>
+    </nav>
+
+    <script>
+        // Quantity controls
+        function changeQuantity(button, delta) {
+            const quantitySpan = button.parentElement.querySelector('.quantity');
+            let quantity = parseInt(quantitySpan.textContent);
+            quantity = Math.max(1, quantity + delta);
+            quantitySpan.textContent = quantity;
+        }
+
+        // Add to cart
+        function addToCart(button) {
+            const card = button.closest('.menu-card');
+            const title = card.querySelector('.menu-title').textContent;
+            const price = card.querySelector('.menu-price').textContent;
+            const quantity = card.querySelector('.quantity').textContent;
+
+            // Simple notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, #ff4444, #cc0000);
+                color: white;
+                padding: 1rem 2rem;
+                border-radius: 12px;
+                box-shadow: 0 10px 30px rgba(255,68,68,0.4);
+                z-index: 2000;
+                transform: translateX(400px);
+                transition: all 0.4s ease;
+                font-weight: 600;
+            `;
+            notification.textContent = `✅ ${quantity} ${title} ditambahkan ke keranjang!`;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 68, 68, 0.95)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            } else {
+                navbar.style.background = 'linear-gradient(135deg, #ff4444, #cc0000)';
+                navbar.style.backdropFilter = 'none';
+            }
+        });
+
+        // Category hover animation
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95) rotate(5deg)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-10px) scale(1.05)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>
